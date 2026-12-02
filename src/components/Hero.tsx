@@ -9,6 +9,33 @@ interface HeroProps {
   onMediaReady?: () => void;
 }
 
+const HERO_MEDIA_INITIAL_STYLE: React.CSSProperties = {
+  position: 'absolute',
+  inset: 0,
+  zIndex: 1,
+  overflow: 'hidden',
+  backgroundColor: '#070807',
+  opacity: 0,
+  visibility: 'hidden',
+};
+
+const HERO_VIDEO_INITIAL_STYLE: React.CSSProperties = {
+  position: 'absolute',
+  inset: 0,
+  display: 'block',
+  width: '100%',
+  height: '100%',
+  objectFit: 'cover',
+  objectPosition: 'center center',
+  backgroundColor: '#070807',
+};
+
+const HERO_FOREGROUND_INITIAL_STYLE: React.CSSProperties = {
+  opacity: 0,
+  visibility: 'hidden',
+  pointerEvents: 'none',
+};
+
 export const Hero: React.FC<HeroProps> = ({
   onOpenEnquiry,
   onMediaReady,
@@ -17,7 +44,8 @@ export const Hero: React.FC<HeroProps> = ({
 
   const heroTrackRef = useRef<HTMLElement>(null);
 
-  // Preloader/GSAP directly controls this.
+  // Preloader/GSAP directly controls these.
+  const heroMediaRef = useRef<HTMLDivElement>(null);
   const foregroundRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -134,8 +162,10 @@ export const Hero: React.FC<HeroProps> = ({
             HERO VIDEO — ALWAYS EXISTS UNDER THE MASK
             ===================================================== */}
         <div
+          ref={heroMediaRef}
           className="hero-media"
           aria-hidden="true"
+          style={HERO_MEDIA_INITIAL_STYLE}
         >
           <video
             ref={videoRef}
@@ -148,6 +178,7 @@ export const Hero: React.FC<HeroProps> = ({
             onCanPlay={onMediaReady}
             poster="/media/hero-poster-desktop.webp"
             className="hero-video"
+            style={HERO_VIDEO_INITIAL_STYLE}
           >
             <source
               src="/media/hero-bg-desktop.webm"
@@ -179,6 +210,7 @@ export const Hero: React.FC<HeroProps> = ({
         <div
           ref={foregroundRef}
           className="hero-foreground"
+          style={HERO_FOREGROUND_INITIAL_STYLE}
         >
           {/* LEFT */}
           <div
@@ -302,6 +334,7 @@ export const Hero: React.FC<HeroProps> = ({
             ===================================================== */}
         <Preloader
           heroForegroundRef={foregroundRef}
+          heroMediaRef={heroMediaRef}
         />
       </div>
 
@@ -338,6 +371,8 @@ export const Hero: React.FC<HeroProps> = ({
           z-index: 1;
           overflow: hidden;
           background: #070807;
+          opacity: 0;
+          visibility: hidden;
         }
 
         .hero-video {
@@ -386,6 +421,9 @@ export const Hero: React.FC<HeroProps> = ({
         .hero-foreground {
           position: relative;
           z-index: 10;
+          opacity: 0;
+          visibility: hidden;
+          pointer-events: none;
 
           width: 100%;
           height: 100%;

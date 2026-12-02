@@ -9,7 +9,67 @@ import gsap from 'gsap';
 
 interface PreloaderProps {
   heroForegroundRef: React.RefObject<HTMLDivElement | null>;
+  heroMediaRef?: React.RefObject<HTMLDivElement | null>;
 }
+
+const PRELOADER_CONTAINER_STYLE: React.CSSProperties = {
+  position: 'fixed',
+  inset: 0,
+  zIndex: 9999,
+  width: '100vw',
+  height: '100dvh',
+  overflow: 'hidden',
+  backgroundColor: 'transparent',
+  pointerEvents: 'none',
+  userSelect: 'none',
+};
+
+const BLACK_COVER_STYLE: React.CSSProperties = {
+  position: 'absolute',
+  inset: 0,
+  zIndex: 2,
+  backgroundColor: '#070807',
+  opacity: 1,
+  pointerEvents: 'none',
+};
+
+const MASK_SVG_STYLE: React.CSSProperties = {
+  position: 'absolute',
+  inset: 0,
+  zIndex: 3,
+  width: '100%',
+  height: '100%',
+  overflow: 'visible',
+  pointerEvents: 'none',
+};
+
+const BORDER_SVG_STYLE: React.CSSProperties = {
+  position: 'absolute',
+  inset: 0,
+  zIndex: 5,
+  width: '100%',
+  height: '100%',
+  overflow: 'visible',
+  opacity: 0,
+  visibility: 'hidden',
+  pointerEvents: 'none',
+};
+
+const STAGE_HIDDEN_STYLE: React.CSSProperties = {
+  position: 'absolute',
+  top: '50%',
+  left: '50%',
+  zIndex: 4,
+  transform: 'translate(-50%, -50%)',
+  opacity: 0,
+  visibility: 'hidden',
+  pointerEvents: 'none',
+};
+
+const GROUP_HIDDEN_STYLE: React.CSSProperties = {
+  opacity: 0,
+  visibility: 'hidden',
+};
 
 /* ============================================================
    SHARED DIAMOND
@@ -22,6 +82,9 @@ const DIAMOND_PATH =
 const LOGO_SVG =
   '/media/chandra-preloader-logo.svg';
 
+const ANNIVERSARY_SVG =
+  '/media/chandra-75-anniversary.svg';
+
 /*
  * Both mask and gold border start
  * at exactly this size.
@@ -31,8 +94,12 @@ const REVEAL_SIZE = 120;
 const LOGO_VIEWBOX_WIDTH = 1122;
 const LOGO_VIEWBOX_HEIGHT = 1428;
 
+const ANNIVERSARY_VIEWBOX =
+  '290 92 970 824';
+
 export const Preloader: React.FC<PreloaderProps> = ({
   heroForegroundRef,
+  heroMediaRef,
 }) => {
   const containerRef =
     useRef<HTMLDivElement>(null);
@@ -43,13 +110,27 @@ export const Preloader: React.FC<PreloaderProps> = ({
   const logoStageRef =
     useRef<HTMLDivElement>(null);
 
-  const logoSvgRef =
-    useRef<SVGSVGElement>(null);
-
   const logoSymbolRef =
     useRef<SVGGElement>(null);
 
   const logoWordingRef =
+    useRef<SVGGElement>(null);
+
+  /* 75TH ANNIVERSARY */
+
+  const anniversaryStageRef =
+    useRef<HTMLDivElement>(null);
+
+  const anniversarySevenRef =
+    useRef<SVGGElement>(null);
+
+  const anniversaryFiveRef =
+    useRef<SVGGElement>(null);
+
+  const anniversaryTextRef =
+    useRef<SVGGElement>(null);
+
+  const anniversaryYearsRef =
     useRef<SVGGElement>(null);
 
   /* HERO MASK */
@@ -84,14 +165,26 @@ export const Preloader: React.FC<PreloaderProps> = ({
     const logoStage =
       logoStageRef.current;
 
-    const logoSvg =
-      logoSvgRef.current;
-
     const logoSymbol =
       logoSymbolRef.current;
 
     const logoWording =
       logoWordingRef.current;
+
+    const anniversaryStage =
+      anniversaryStageRef.current;
+
+    const anniversarySeven =
+      anniversarySevenRef.current;
+
+    const anniversaryFive =
+      anniversaryFiveRef.current;
+
+    const anniversaryText =
+      anniversaryTextRef.current;
+
+    const anniversaryYears =
+      anniversaryYearsRef.current;
 
     const maskPositionGroup =
       maskPositionGroupRef.current;
@@ -118,9 +211,13 @@ export const Preloader: React.FC<PreloaderProps> = ({
       !foreground ||
       !blackOverlay ||
       !logoStage ||
-      !logoSvg ||
       !logoSymbol ||
       !logoWording ||
+      !anniversaryStage ||
+      !anniversarySeven ||
+      !anniversaryFive ||
+      !anniversaryText ||
+      !anniversaryYears ||
       !maskPositionGroup ||
       !maskScaleGroup ||
       !borderPositionGroup ||
@@ -129,6 +226,12 @@ export const Preloader: React.FC<PreloaderProps> = ({
     ) {
       return;
     }
+
+    const heroMedia =
+      heroMediaRef?.current ??
+      (container.parentElement?.querySelector(
+        '.hero-media'
+      ) as HTMLElement | null);
 
     const content =
       navigation
@@ -149,6 +252,12 @@ export const Preloader: React.FC<PreloaderProps> = ({
       window.location.hash ||
       window.scrollY > 0
     ) {
+      if (heroMedia) {
+        gsap.set(heroMedia, {
+          autoAlpha: 1,
+        });
+      }
+
       gsap.set(content, {
         autoAlpha: 1,
         y: 0,
@@ -169,10 +278,6 @@ export const Preloader: React.FC<PreloaderProps> = ({
     );
 
     let finalScale = 1;
-
-    let logoTargetX = 0;
-    let logoTargetY = 0;
-    let logoTargetScale = 1;
 
     let resizeFrame = 0;
     let finished = false;
@@ -274,69 +379,7 @@ export const Preloader: React.FC<PreloaderProps> = ({
           ) * 1.15;
       };
 
-    /* ============================================================
-       LOGO → BORDER EXACT MATCH
-       ============================================================ */
-
-    const calculateLogoMatch =
-      () => {
-        const svgRect =
-          logoSvg.getBoundingClientRect();
-
-        if (
-          svgRect.width <= 0 ||
-          symbolBBox.width <= 0 ||
-          symbolBBox.height <= 0
-        ) {
-          return;
-        }
-
-        /*
-         * Convert CSS pixel target
-         * into SVG units.
-         */
-
-        const unitsPerPixel =
-          LOGO_VIEWBOX_WIDTH /
-          svgRect.width;
-
-        const targetSizeInSvgUnits =
-          REVEAL_SIZE *
-          unitsPerPixel;
-
-        /*
-         * Fit actual symbol inside
-         * exact 120 × 120 reveal.
-         */
-
-        logoTargetScale =
-          targetSizeInSvgUnits /
-          Math.max(
-            symbolBBox.width,
-            symbolBBox.height
-          );
-
-        /*
-         * Root SVG is centred.
-         */
-
-        const targetCenterX =
-          LOGO_VIEWBOX_WIDTH / 2;
-
-        const targetCenterY =
-          LOGO_VIEWBOX_HEIGHT / 2;
-
-        logoTargetX =
-          targetCenterX -
-          symbolCenterX;
-
-        logoTargetY =
-          targetCenterY -
-          symbolCenterY;
-      };
-
     calculateMaskGeometry();
-    calculateLogoMatch();
 
     /* ============================================================
        CLEANUP
@@ -354,7 +397,6 @@ export const Preloader: React.FC<PreloaderProps> = ({
           requestAnimationFrame(
             () => {
               calculateMaskGeometry();
-              calculateLogoMatch();
             }
           );
       };
@@ -383,6 +425,12 @@ export const Preloader: React.FC<PreloaderProps> = ({
           'chandra-intro-active'
         );
 
+        if (heroMedia) {
+          gsap.set(heroMedia, {
+            autoAlpha: 1,
+          });
+        }
+
         gsap.set(content, {
           autoAlpha: 1,
           y: 0,
@@ -408,6 +456,12 @@ export const Preloader: React.FC<PreloaderProps> = ({
     ctx = gsap.context(
       () => {
         /* HERO */
+
+        if (heroMedia) {
+          gsap.set(heroMedia, {
+            autoAlpha: 0,
+          });
+        }
 
         gsap.set(content, {
           autoAlpha: 0,
@@ -471,6 +525,50 @@ export const Preloader: React.FC<PreloaderProps> = ({
             autoAlpha: 0,
 
             y: 10,
+          }
+        );
+
+        /* 75TH ANNIVERSARY */
+
+        gsap.set(
+          anniversaryStage,
+          {
+            autoAlpha: 0,
+          }
+        );
+
+        gsap.set(
+          anniversarySeven,
+          {
+            autoAlpha: 0,
+
+            scale: 0.92,
+
+            svgOrigin: '569 542',
+          }
+        );
+
+        gsap.set(
+          anniversaryFive,
+          {
+            autoAlpha: 0,
+
+            scale: 0.92,
+
+            svgOrigin:
+              '900.5 503.5',
+          }
+        );
+
+        gsap.set(
+          [
+            anniversaryText,
+            anniversaryYears,
+          ],
+          {
+            autoAlpha: 0,
+
+            y: 14,
           }
         );
 
@@ -598,43 +696,146 @@ export const Preloader: React.FC<PreloaderProps> = ({
         );
 
         /* ========================================================
-           04 — SYMBOL CENTRES + SHRINKS
+           04 — SYMBOL FADES AWAY
            ======================================================== */
 
         splash.to(
           logoSymbol,
           {
-            x: () =>
-              logoTargetX,
+            autoAlpha: 0,
 
-            y: () =>
-              logoTargetY,
-
-            scale: () =>
-              logoTargetScale,
-
-            duration: 1.25,
+            duration: 0.55,
 
             ease:
-              'power3.inOut',
+              'power2.inOut',
+          }
+        );
+
+        splash.set(
+          logoStage,
+          {
+            autoAlpha: 0,
+          }
+        );
+
+        splash.to(
+          {},
+          {
+            duration: 0.2,
+          }
+        );
+
+        /* ========================================================
+           05 — 75TH ANNIVERSARY APPEARS
+           ======================================================== */
+
+        splash.set(
+          anniversaryStage,
+          {
+            autoAlpha: 1,
+          }
+        );
+
+        splash.addLabel(
+          'anniversaryReveal'
+        );
+
+        splash.to(
+          anniversarySeven,
+          {
+            autoAlpha: 1,
+
+            scale: 1,
+
+            duration: 0.75,
+
+            ease:
+              'power3.out',
           },
-          '-=0.02'
+          'anniversaryReveal'
+        );
+
+        splash.to(
+          anniversaryFive,
+          {
+            autoAlpha: 1,
+
+            scale: 1,
+
+            duration: 0.75,
+
+            ease:
+              'power3.out',
+          },
+          'anniversaryReveal+=0.25'
+        );
+
+        splash.to(
+          anniversaryText,
+          {
+            autoAlpha: 1,
+
+            y: 0,
+
+            duration: 0.65,
+
+            ease:
+              'power2.out',
+          },
+          'anniversaryReveal+=0.48'
+        );
+
+        splash.to(
+          anniversaryYears,
+          {
+            autoAlpha: 1,
+
+            y: 0,
+
+            duration: 0.65,
+
+            ease:
+              'power2.out',
+          },
+          'anniversaryReveal+=0.62'
+        );
+
+        /* ========================================================
+           06 — BRIEF HOLD + ANNIVERSARY FADES OUT
+           ======================================================== */
+
+        splash.to(
+          {},
+          {
+            duration: 1.25,
+          }
+        );
+
+        splash.to(
+          anniversaryStage,
+          {
+            autoAlpha: 0,
+
+            duration: 0.6,
+
+            ease:
+              'power2.inOut',
+          }
         );
 
         /*
-         * Pause once logo reaches
-         * exact mask size.
+         * Short pause before diamond border.
          */
 
         splash.to(
           {},
           {
-            duration: 0.35,
+            duration: 0.4,
           }
         );
 
         /* ========================================================
-           05 — GOLD BORDER APPEARS
+           07 — GOLD BORDER APPEARS
            ======================================================== */
 
         splash.to(
@@ -649,30 +850,6 @@ export const Preloader: React.FC<PreloaderProps> = ({
           }
         );
 
-        /* ========================================================
-           06 — SOLID LOGO FADES
-           ======================================================== */
-
-        splash.to(
-          logoSymbol,
-          {
-            autoAlpha: 0,
-
-            duration: 0.5,
-
-            ease:
-              'power2.inOut',
-          },
-          '-=0.06'
-        );
-
-        splash.set(
-          logoStage,
-          {
-            autoAlpha: 0,
-          }
-        );
-
         /*
          * Let the gold border sit alone.
          */
@@ -680,17 +857,27 @@ export const Preloader: React.FC<PreloaderProps> = ({
         splash.to(
           {},
           {
-            duration: 0.4,
+            duration: 0.45,
           }
         );
 
         /* ========================================================
-           07 — HERO APPEARS INSIDE DIAMOND
+           08 — HERO APPEARS INSIDE DIAMOND
            ======================================================== */
 
         splash.addLabel(
           'heroReveal'
         );
+
+        if (heroMedia) {
+          splash.set(
+            heroMedia,
+            {
+              autoAlpha: 1,
+            },
+            'heroReveal'
+          );
+        }
 
         splash.to(
           blackOverlay,
@@ -822,7 +1009,10 @@ export const Preloader: React.FC<PreloaderProps> = ({
         ctx.revert();
       }
     };
-  }, [heroForegroundRef]);
+  }, [
+    heroForegroundRef,
+    heroMediaRef,
+  ]);
 
   /* ============================================================
      JSX
@@ -833,6 +1023,7 @@ export const Preloader: React.FC<PreloaderProps> = ({
       ref={containerRef}
       aria-hidden="true"
       className="chandra-preloader"
+      style={PRELOADER_CONTAINER_STYLE}
     >
       {/* ======================================================
           BLACK INTRO
@@ -843,6 +1034,7 @@ export const Preloader: React.FC<PreloaderProps> = ({
           blackOverlayRef
         }
         className="preloader-black-cover"
+        style={BLACK_COVER_STYLE}
       />
 
       {/* ======================================================
@@ -852,6 +1044,7 @@ export const Preloader: React.FC<PreloaderProps> = ({
       <svg
         className="preloader-mask-svg"
         aria-hidden="true"
+        style={MASK_SVG_STYLE}
       >
         <defs>
           <mask
@@ -921,6 +1114,7 @@ export const Preloader: React.FC<PreloaderProps> = ({
         ref={borderSvgRef}
         className="preloader-diamond-border"
         aria-hidden="true"
+        style={BORDER_SVG_STYLE}
       >
         <defs>
           <filter
@@ -1027,9 +1221,9 @@ export const Preloader: React.FC<PreloaderProps> = ({
       <div
         ref={logoStageRef}
         className="preloader-logo-stage"
+        style={STAGE_HIDDEN_STYLE}
       >
         <svg
-          ref={logoSvgRef}
           className="preloader-logo-svg"
           viewBox={`0 0 ${LOGO_VIEWBOX_WIDTH} ${LOGO_VIEWBOX_HEIGHT}`}
           fill="none"
@@ -1040,6 +1234,7 @@ export const Preloader: React.FC<PreloaderProps> = ({
           <g
             ref={logoSymbolRef}
             id="preloader-logo-symbol"
+            style={GROUP_HIDDEN_STYLE}
           >
             <use
               href={`${LOGO_SVG}#logo-symbol`}
@@ -1051,9 +1246,71 @@ export const Preloader: React.FC<PreloaderProps> = ({
           <g
             ref={logoWordingRef}
             id="preloader-logo-wording"
+            style={GROUP_HIDDEN_STYLE}
           >
             <use
               href={`${LOGO_SVG}#logo-wording`}
+            />
+          </g>
+        </svg>
+      </div>
+
+      {/* ======================================================
+          75TH ANNIVERSARY
+          ====================================================== */}
+
+      <div
+        ref={anniversaryStageRef}
+        className="preloader-anniversary-stage"
+        style={STAGE_HIDDEN_STYLE}
+      >
+        <svg
+          className="preloader-anniversary-svg"
+          viewBox={ANNIVERSARY_VIEWBOX}
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          {/* NUMBER 7 */}
+
+          <g
+            ref={anniversarySevenRef}
+            id="preloader-anniversary-7"
+          >
+            <use
+              href={`${ANNIVERSARY_SVG}#number-7`}
+            />
+          </g>
+
+          {/* NUMBER 5 */}
+
+          <g
+            ref={anniversaryFiveRef}
+            id="preloader-anniversary-5"
+          >
+            <use
+              href={`${ANNIVERSARY_SVG}#number-5`}
+            />
+          </g>
+
+          {/* ANNIVERSARY */}
+
+          <g
+            ref={anniversaryTextRef}
+            id="preloader-anniversary-text"
+          >
+            <use
+              href={`${ANNIVERSARY_SVG}#anniversary`}
+            />
+          </g>
+
+          {/* YEARS */}
+
+          <g
+            ref={anniversaryYearsRef}
+            id="preloader-anniversary-years"
+          >
+            <use
+              href={`${ANNIVERSARY_SVG}#years`}
             />
           </g>
         </svg>
@@ -1086,7 +1343,7 @@ export const Preloader: React.FC<PreloaderProps> = ({
 
           inset: 0;
 
-          z-index: 900;
+          z-index: 9999;
 
           width: 100vw;
 
@@ -1190,6 +1447,51 @@ export const Preloader: React.FC<PreloaderProps> = ({
         }
 
         /* ====================================================
+           75TH ANNIVERSARY
+           ==================================================== */
+
+        .preloader-anniversary-stage {
+          position:
+            absolute;
+
+          top: 50%;
+          left: 50%;
+
+          z-index: 4;
+
+          width:
+            min(
+              28vw,
+              406px
+            );
+
+          max-width: 28vw;
+
+          transform:
+            translate(
+              -50%,
+              -50%
+            );
+
+          opacity: 0;
+          visibility: hidden;
+
+          pointer-events:
+            none;
+        }
+
+        .preloader-anniversary-svg {
+          display:
+            block;
+
+          width: 100%;
+          height: auto;
+
+          overflow:
+            visible;
+        }
+
+        /* ====================================================
            GOLD BORDER
            ==================================================== */
 
@@ -1227,6 +1529,16 @@ export const Preloader: React.FC<PreloaderProps> = ({
                 280px
               );
           }
+
+          .preloader-anniversary-stage {
+            width:
+              min(
+                50vw,
+                252px
+              );
+
+            max-width: 50vw;
+          }
         }
 
         /* ====================================================
@@ -1245,6 +1557,16 @@ export const Preloader: React.FC<PreloaderProps> = ({
                 290px
               );
           }
+
+          .preloader-anniversary-stage {
+            width:
+              min(
+                25vw,
+                336px
+              );
+
+            max-width: 28vw;
+          }
         }
 
         /* ====================================================
@@ -1256,6 +1578,7 @@ export const Preloader: React.FC<PreloaderProps> = ({
             reduce
         ) {
           .preloader-logo-stage,
+          .preloader-anniversary-stage,
           .preloader-diamond-border {
             transition:
               none !important;
