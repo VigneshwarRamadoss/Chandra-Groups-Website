@@ -10,9 +10,9 @@ export const siteContent = {
     pillars: 'IDEAS · PRODUCTION · EXPERIENCES',
   },
   navigation: [
-    { label: 'ABOUT', href: '#about' },
+    { label: 'ABOUT', href: '#philosophy' },
+    { label: 'HIGHLIGHTS', href: '#featured' },
     { label: 'WORK', href: '#work' },
-    { label: 'SERVICES', href: '#process' },
     { label: 'CONTACT', href: '#contact' },
   ],
   hero: {
@@ -25,13 +25,12 @@ export const siteContent = {
     backdropCaption: 'A BIGGER TOMORROW', // [Placeholder]
   },
   philosophy: {
-    eyebrow: 'OUR PHILOSOPHY',
+    eyebrow: 'ABOUT US',
     headlineLine1: 'MORE THAN',
     headlineLine2: 'EVENTS',
     headline: 'MORE THAN EVENTS',
     subline: 'WE CREATE MOMENTS THAT MATTER',
     body: 'From the first idea to the final moment, we shape every detail around what your audience will feel, remember and talk about.',
-    cta: 'SEE OUR APPROACH →',
     visualCaption: ['IDEAS', 'PEOPLE', 'EXPERIENCES'],
     microLabels: ['IDEA', 'SPACE', 'LIGHT', 'PEOPLE'],
   },

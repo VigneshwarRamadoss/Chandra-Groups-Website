@@ -117,20 +117,6 @@ export const About: React.FC = () => {
         aria-hidden={isMobile}
       >
         <div className="chandra-about__sticky-viewport">
-          {/* Section Header */}
-          <header
-            className="chandra-about__header"
-            aria-hidden="true"
-          >
-            <div className="chandra-about__eyebrow-row">
-              <span className="chandra-about__eyebrow">
-                02 / {siteContent.about.eyebrow}
-              </span>
-
-              <div className="chandra-about__eyebrow-rule" />
-            </div>
-          </header>
-
           {/* Main Story Stage */}
           <div className="chandra-about__stage-container">
             <div className="chandra-about__stage">
@@ -436,19 +422,6 @@ export const About: React.FC = () => {
         aria-hidden={!isMobile}
       >
         <div className="chandra-about__mobile-container">
-          <header className="chandra-about__mobile-header">
-            <div className="chandra-about__eyebrow-row">
-              <span className="chandra-about__eyebrow">
-                02 / {siteContent.about.eyebrow}
-              </span>
-
-              <div
-                className="chandra-about__eyebrow-rule"
-                aria-hidden="true"
-              />
-            </div>
-          </header>
-
           <ol className="chandra-about__mobile-list">
             {chapters.map((chapter) => (
               <li
@@ -530,45 +503,6 @@ export const About: React.FC = () => {
 
           overflow: hidden;
           background-color: var(--color-black);
-        }
-
-        /* ============================================================
-           SECTION HEADER
-           ============================================================ */
-
-        .chandra-about__header {
-          position: absolute;
-          top: max(24px, 3.5vh);
-          left: clamp(24px, 4.5vw, 64px);
-
-          z-index: 10;
-          pointer-events: none;
-        }
-
-        .chandra-about__eyebrow-row {
-          display: flex;
-          align-items: center;
-          gap: 12px;
-        }
-
-        .chandra-about__eyebrow {
-          font-family: var(--font-body);
-          font-size: 11px;
-          font-weight: 600;
-          letter-spacing: 0.22em;
-          color: var(--color-gold);
-          text-transform: uppercase;
-        }
-
-        .chandra-about__eyebrow-rule {
-          width: 28px;
-          height: 1px;
-          background-color: rgba(
-            198,
-            161,
-            91,
-            0.4
-          );
         }
 
         /* ============================================================
@@ -882,10 +816,6 @@ export const About: React.FC = () => {
             max-width: var(--container-max);
 
             margin: 0 auto;
-          }
-
-          .chandra-about__mobile-header {
-            margin-bottom: 40px;
           }
 
           .chandra-about__mobile-list {

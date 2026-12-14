@@ -14,7 +14,6 @@ import { About } from '@/components/About';
 import { Timeline } from '@/components/Timeline';
 import { FeaturedExperience } from '@/components/FeaturedExperience';
 import { EventExperiences } from '@/components/EventExperiences';
-import { Process } from '@/components/Process';
 import { FinalCTA } from '@/components/FinalCTA';
 import { Footer } from '@/components/Footer';
 import { EnquiryModal } from '@/components/EnquiryModal';
@@ -106,11 +105,7 @@ export default function Home() {
 
         <EventExperiences />
 
-        {/* 05 — PROCESS */}
-
-        <Process />
-
-        {/* 06 — FINAL CTA */}
+        {/* 05 — FINAL CTA */}
 
         <FinalCTA
           onOpenEnquiry={() =>

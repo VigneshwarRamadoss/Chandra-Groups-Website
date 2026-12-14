@@ -375,21 +375,6 @@ export const Philosophy: React.FC = () => {
           <p className="philosophy-body">
             {siteContent.philosophy.body}
           </p>
-
-          {/* CTA */}
-          <a
-            href="#approach"
-            className="philosophy-cta"
-            aria-label="See Our Approach to Experiences"
-          >
-            <span>
-              {siteContent.philosophy.cta}
-            </span>
-
-            <span aria-hidden="true">
-              →
-            </span>
-          </a>
         </div>
 
         {/* ========================================================
@@ -739,71 +724,6 @@ export const Philosophy: React.FC = () => {
 
           color:
             var(--color-muted-light);
-        }
-
-        /* ========================================================
-           CTA
-           ======================================================== */
-
-        .philosophy-cta {
-          width: fit-content;
-
-          display: inline-flex;
-
-          align-items: center;
-
-          gap: 14px;
-
-          position: relative;
-
-          padding-bottom: 6px;
-
-          font-family:
-            var(--font-body);
-
-          font-size: 11.5px;
-
-          font-weight: 600;
-
-          letter-spacing: 0.18em;
-
-          text-transform: uppercase;
-
-          text-decoration: none;
-
-          color:
-            var(--color-black);
-        }
-
-        .philosophy-cta::after {
-          content: '';
-
-          position: absolute;
-
-          left: 0;
-          bottom: 0;
-
-          width: 100%;
-          height: 1px;
-
-          background:
-            var(--color-gold);
-
-          transform:
-            scaleX(0.4);
-
-          transform-origin:
-            left;
-
-          transition:
-            transform
-            0.4s
-            var(--ease-cinematic);
-        }
-
-        .philosophy-cta:hover::after {
-          transform:
-            scaleX(1);
         }
 
         /* ========================================================
