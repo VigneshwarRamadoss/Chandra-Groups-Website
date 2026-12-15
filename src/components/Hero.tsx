@@ -150,7 +150,7 @@ export const Hero: React.FC<HeroProps> = ({
     <section
       ref={heroTrackRef}
       id="home"
-      aria-label="CHANDRA Hero"
+      aria-label="Chandra Group Hero"
       className="hero-scroll-track"
     >
       {/* =====================================================
@@ -213,70 +213,25 @@ export const Hero: React.FC<HeroProps> = ({
           style={HERO_FOREGROUND_INITIAL_STYLE}
         >
           {/* LEFT */}
-          <div
-            style={{
-              maxWidth: '560px',
-              width: '100%',
-            }}
-          >
-            {/* Eyebrow */}
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '16px',
-                marginBottom: '24px',
-              }}
-            >
-              <span
-                style={{
-                  fontFamily: 'var(--font-body)',
-                  fontSize: '11px',
-                  fontWeight: 600,
-                  letterSpacing: '0.24em',
-                  color: 'var(--color-white)',
-                  textTransform: 'uppercase',
-                }}
-              >
-                {siteContent.hero.eyebrow}
-              </span>
-
-              <div
-                style={{
-                  width: '44px',
-                  height: '1px',
-                  backgroundColor:
-                    'var(--color-gold)',
-                  opacity: 0.85,
-                }}
-                aria-hidden="true"
-              />
-            </div>
-
+          <div className="hero-left-col">
             {/* Headline */}
             <h1 className="hero-title">
-              <span>
+              <span className="hero-title-line">
                 {siteContent.hero.titleLine1}
               </span>
 
-              <span>
+              <span className="hero-title-line">
                 {siteContent.hero.titleLine2}
               </span>
             </h1>
 
+            {/* Supporting Sentence */}
+            <p className="hero-supporting">
+              {siteContent.hero.supportingLine}
+            </p>
+
             {/* Descriptor */}
-            <p
-              style={{
-                fontFamily: 'var(--font-body)',
-                fontSize: '12px',
-                fontWeight: 500,
-                letterSpacing: '0.22em',
-                color: 'var(--color-white)',
-                textTransform: 'uppercase',
-                opacity: 0.9,
-                marginBottom: '40px',
-              }}
-            >
+            <p className="hero-descriptor">
               {siteContent.hero.descriptor}
             </p>
 
@@ -284,7 +239,7 @@ export const Hero: React.FC<HeroProps> = ({
             <button
               onClick={onOpenEnquiry}
               className="btn-primary-gold"
-              aria-label="Let's Create an Event with Chandra"
+              aria-label="Let's make it happen — Enquire with Chandra Group"
             >
               <span>
                 {siteContent.hero.cta}
@@ -429,38 +384,75 @@ export const Hero: React.FC<HeroProps> = ({
           height: 100%;
 
           padding:
-            clamp(96px, 11vh, 128px)
+            clamp(92px, 11vh, 128px)
             clamp(56px, 7.5vw, 144px)
-            clamp(40px, 6vh, 72px);
+            clamp(32px, 6vh, 72px);
 
           display: grid;
           grid-template-columns:
-            minmax(0, 560px) auto;
+            minmax(0, 880px) auto;
 
           justify-content: space-between;
           align-items: center;
+          gap: 32px;
+        }
+
+        .hero-left-col {
+          max-width: min(880px, 100%);
+          width: 100%;
+          min-width: 0;
         }
 
         .hero-title {
-          margin: 0 0 32px;
+          margin: 0 0 clamp(16px, 2.5vh, 26px);
 
           display: flex;
           flex-direction: column;
+          gap: 4px;
 
           font-family:
             var(--font-display-condensed);
 
           font-size:
-            clamp(48px, 10vw, 72px);
+            clamp(28px, 7.6vw, 62px);
 
           font-weight: 700;
-          line-height: 0.88;
+          line-height: 0.94;
           letter-spacing: -0.02em;
 
           text-transform: uppercase;
           color: var(--color-white);
+          overflow-wrap: normal;
+          word-break: normal;
+          hyphens: none;
 
           user-select: none;
+        }
+
+        .hero-title-line {
+          display: block;
+        }
+
+        .hero-supporting {
+          max-width: 560px;
+          margin: 0 0 clamp(14px, 2vh, 22px);
+          font-family: var(--font-body);
+          font-size: clamp(14.5px, 1.3vw, 18px);
+          font-weight: 400;
+          line-height: 1.5;
+          color: rgba(248, 247, 243, 0.9);
+        }
+
+        .hero-descriptor {
+          font-family: var(--font-body);
+          font-size: clamp(10px, 1vw, 12px);
+          font-weight: 500;
+          letter-spacing: clamp(0.14em, 0.2em, 0.22em);
+          line-height: 1.6;
+          color: var(--color-white);
+          text-transform: uppercase;
+          opacity: 0.9;
+          margin: 0 0 clamp(24px, 3.6vh, 38px);
         }
 
         .hero-right-meta {
@@ -472,15 +464,16 @@ export const Hero: React.FC<HeroProps> = ({
           text-align: right;
 
           gap: 8px;
+          flex-shrink: 0;
         }
 
         @media (min-width: 1024px) {
           .hero-title {
             font-size:
               clamp(
-                72px,
-                min(7.5vw, 14vh),
-                132px
+                48px,
+                min(5.2vw, 9.6vh),
+                92px
               );
           }
 

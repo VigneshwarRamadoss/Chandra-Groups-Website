@@ -101,7 +101,7 @@ export const EventExperiences: React.FC = () => {
     <section
       ref={sectionRef}
       id="work"
-      aria-label="CHANDRA Event Experiences"
+      aria-label="Chandra Group Event Experiences"
       className="work-section"
     >
       <div ref={stickyRef} className="work-sticky-container">
@@ -375,7 +375,7 @@ export const EventExperiences: React.FC = () => {
           letter-spacing: 0.18em;
           color: var(--color-muted-dark);
           text-transform: uppercase;
-          margin: 0 0 32px 0;
+          margin: 0 0 clamp(18px, 2.6vh, 32px) 0;
         }
 
         /* Active Category Callout Card */
@@ -384,7 +384,7 @@ export const EventExperiences: React.FC = () => {
           border: 1px solid rgba(248, 247, 243, 0.1);
           border-left: 2px solid var(--color-gold);
           padding: 24px 26px;
-          margin-bottom: 32px;
+          margin-bottom: clamp(20px, 2.6vh, 32px);
           backdrop-filter: blur(12px);
           border-radius: 2px;
           transition: border-color 0.3s ease;

@@ -3,31 +3,35 @@ import './globals.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://chandra-events.com'),
-  title: 'CHANDRA — Events That Move People | Experience Production',
+  title: 'Chandra Group | Engineering Experiences Since 1949',
   description:
-    'CHANDRA creates experiences at scale. Premium event production, corporate summits, global product launches, college festivals, and brand activations.',
+    'Chandra Group shapes event experiences through infrastructure, production and management. Rooted in Tamil Nadu, with a legacy dating back to 1949.',
   keywords: [
     'Event Management',
+    'Event Infrastructure',
     'Experience Production',
     'Corporate Events',
-    'Product Launch',
-    'College Festival',
-    'Brand Activation',
+    'Product Launches',
+    'College Culturals',
+    'Award Nights',
+    'Cultural Events',
+    'Exhibitions',
     'Stage Production',
-    'CHANDRA',
+    'Chandra Group',
   ],
-  authors: [{ name: 'CHANDRA' }],
+  authors: [{ name: 'Chandra Group' }],
   openGraph: {
-    title: 'CHANDRA — Events That Move People',
-    description: 'High-production event management and cinematic live experiences at scale.',
+    title: 'Chandra Group | Engineering Experiences Since 1949',
+    description:
+      'Chandra Group shapes event experiences through infrastructure, production and management. Rooted in Tamil Nadu, with a legacy dating back to 1949.',
     url: 'https://chandra-events.com',
-    siteName: 'CHANDRA',
+    siteName: 'Chandra Group',
     images: [
       {
         url: '/media/hero-poster.webp',
         width: 1920,
         height: 1080,
-        alt: 'CHANDRA Arena Event Production',
+        alt: 'Chandra Group Event Infrastructure and Experience Production',
       },
     ],
     locale: 'en_US',
@@ -35,8 +39,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'CHANDRA — Events That Move People',
-    description: 'High-production event management and cinematic live experiences at scale.',
+    title: 'Chandra Group | Engineering Experiences Since 1949',
+    description:
+      'Chandra Group shapes event experiences through infrastructure, production and management. Rooted in Tamil Nadu, with a legacy dating back to 1949.',
     images: ['/media/hero-poster.webp'],
   },
   icons: {

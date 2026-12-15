@@ -106,7 +106,7 @@ export const About: React.FC = () => {
     <section
       ref={sectionRef}
       id="about"
-      aria-label="About CHANDRA"
+      aria-label="About Chandra Group"
       className="chandra-about"
     >
       {/* ============================================================
@@ -709,7 +709,7 @@ export const About: React.FC = () => {
             var(--font-display-condensed);
 
           font-size:
-            clamp(38px, 4.2vw, 62px);
+            clamp(34px, min(3.8vw, 5.6vh), 58px);
 
           font-weight: 800;
           line-height: 1.04;

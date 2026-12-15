@@ -70,7 +70,7 @@ export const FeaturedExperience: React.FC = () => {
       ref={containerRef} 
       id="featured" 
       className="featured-stage"
-      aria-label="CHANDRA Featured Experience Exhibition"
+      aria-label="Chandra Group Featured Experiences Exhibition"
     >
       {/* Minimal Top Header Bar (Safe Area Protected) */}
       <div className="stage-top-meta" aria-hidden="true">
@@ -95,7 +95,7 @@ export const FeaturedExperience: React.FC = () => {
           </p>
 
           <div className="intro-scroll-hint" aria-hidden="true">
-            <span className="hint-text">SCROLL TO EXPLORE</span>
+            <span className="hint-text">Scroll to explore</span>
             <span className="hint-arrow">→</span>
           </div>
         </div>
@@ -232,12 +232,14 @@ export const FeaturedExperience: React.FC = () => {
 
         .intro-headline {
           font-family: var(--font-display-condensed);
-          font-size: clamp(42px, 4.8vw, 74px);
+          font-size: clamp(32px, min(4.2vw, 6.2vh), 68px);
           font-weight: 800;
           line-height: 1.02;
           letter-spacing: -0.02em;
           color: var(--color-white);
           text-transform: uppercase;
+          overflow-wrap: normal;
+          word-break: normal;
           margin: 0 0 24px 0;
           display: flex;
           flex-direction: column;
@@ -280,8 +282,8 @@ export const FeaturedExperience: React.FC = () => {
           max-width: 90vw;
           height: 100%;
           display: grid;
-          grid-template-columns: minmax(260px, 28vw) minmax(0, 1fr);
-          gap: clamp(36px, 4.5vw, 72px);
+          grid-template-columns: minmax(290px, 29vw) minmax(0, 1fr);
+          gap: clamp(32px, 4vw, 68px);
           align-items: center;
           flex-shrink: 0;
           box-sizing: border-box;
@@ -292,18 +294,20 @@ export const FeaturedExperience: React.FC = () => {
           display: flex;
           flex-direction: column;
           justify-content: center;
-          max-width: 440px;
+          max-width: 460px;
+          min-width: 0;
           z-index: 2;
         }
 
         .moment-meta {
           display: flex;
+          flex-wrap: wrap;
           align-items: center;
           gap: 6px;
           font-family: var(--font-mono);
           font-size: 11px;
           font-weight: 500;
-          letter-spacing: 0.22em;
+          letter-spacing: 0.2em;
           color: var(--color-gold);
           text-transform: uppercase;
           margin-bottom: 16px;
@@ -319,11 +323,13 @@ export const FeaturedExperience: React.FC = () => {
 
         .moment-headline {
           font-family: var(--font-display-condensed);
-          font-size: clamp(42px, 4.6vw, 72px);
+          font-size: clamp(30px, min(3.4vw, 5.2vh), 58px);
           font-weight: 800;
-          line-height: 1.02;
+          line-height: 1.04;
           letter-spacing: -0.02em;
           color: var(--color-white);
+          overflow-wrap: normal;
+          word-break: normal;
           margin: 0 0 20px 0;
           text-transform: uppercase;
         }
@@ -435,11 +441,11 @@ export const FeaturedExperience: React.FC = () => {
 
         @media (max-width: 640px) {
           .intro-headline {
-            font-size: 36px;
+            font-size: clamp(28px, 8.2vw, 36px);
           }
 
           .moment-headline {
-            font-size: 34px;
+            font-size: clamp(24px, 7vw, 34px);
           }
 
           .moment-media-viewport {

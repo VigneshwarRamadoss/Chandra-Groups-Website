@@ -23,7 +23,7 @@ const timelineItems: TimelineItem[] = [
     period: '1949 – 1975',
     titleLine1: 'The Beginning',
     description:
-      'The journey began in 1949 — built through hands-on work, reliability and relationships that became the foundation of Chandra Groups.',
+      'The journey began in 1949 — built through hands-on work, reliability and relationships that became the foundation of Chandra Group.',
     image: '/media/pic 1.png',
     imagePosition: 'center center',
   },
@@ -34,7 +34,7 @@ const timelineItems: TimelineItem[] = [
     titleLine1: 'Building',
     titleLine2: 'The Event Floor',
     description:
-      'From exhibitions and lighting to furniture, pandals and structures, Chandra steadily expanded the capabilities behind large-scale events.',
+      'From exhibitions and lighting to furniture, pandals and structures, Chandra Group steadily expanded the capabilities behind large-scale events.',
     image: '/media/pic 2.png',
     imagePosition: 'center center',
   },
@@ -56,7 +56,7 @@ const timelineItems: TimelineItem[] = [
     titleLine1: 'Scale &',
     titleLine2: 'Recognition',
     description:
-      'Chandra moved into larger productions, major public events and complex temporary infrastructure — building scale, experience and industry recognition.',
+      'Chandra Group moved into larger productions, major public events and complex temporary infrastructure — building scale, experience and industry recognition.',
     image: '/media/pic 4.png',
     imagePosition: 'center center',
   },
@@ -67,7 +67,7 @@ const timelineItems: TimelineItem[] = [
     titleLine1: 'Resilience →',
     titleLine2: 'Expansion',
     description:
-      'From emergency infrastructure during COVID to concerts, engineered galleries and new markets, Chandra continued evolving beyond traditional event production.',
+      'From emergency infrastructure during COVID to concerts, engineered galleries and new markets, Chandra Group continued evolving beyond traditional event production.',
     image: '/media/pic 5.png',
     imagePosition: 'center center',
   },
@@ -428,7 +428,7 @@ export const Timeline: React.FC = () => {
       ref={sectionRef}
       id="timeline"
       className="chandra-timeline"
-      aria-label="Chandra Groups timeline"
+      aria-label="Chandra Group timeline"
     >
       <div className="timeline-track">
         <div className="timeline-sticky">

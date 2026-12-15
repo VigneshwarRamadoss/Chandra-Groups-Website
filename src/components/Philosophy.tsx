@@ -298,7 +298,7 @@ export const Philosophy: React.FC = () => {
     <section
       ref={sectionRef}
       id="philosophy"
-      aria-label="CHANDRA Philosophy"
+      aria-label="Chandra Group About Us"
       className="philosophy-section"
     >
       {/* ==========================================================
@@ -398,7 +398,7 @@ export const Philosophy: React.FC = () => {
           <img
             ref={imageRef}
             src="/media/philosophy-production.webp"
-            alt="Chandra production specialist moving backstage through an illuminated corridor toward the live stage"
+            alt="Chandra Group production specialist moving backstage through an illuminated corridor toward the live stage"
             loading="lazy"
             className="philosophy-image"
           />
@@ -570,19 +570,19 @@ export const Philosophy: React.FC = () => {
 
           padding:
             clamp(
-              100px,
-              12vh,
-              138px
+              76px,
+              9.5vh,
+              120px
             )
             clamp(
-              48px,
-              6vw,
-              110px
+              28px,
+              4.5vw,
+              96px
             )
             clamp(
-              56px,
-              7vh,
-              84px
+              28px,
+              4vh,
+              64px
             );
 
           display: flex;
@@ -609,7 +609,7 @@ export const Philosophy: React.FC = () => {
 
           gap: 16px;
 
-          margin-bottom: 22px;
+          margin-bottom: clamp(12px, 1.8vh, 22px);
         }
 
         .philosophy-eyebrow span {
@@ -647,7 +647,7 @@ export const Philosophy: React.FC = () => {
 
         .philosophy-headline {
           margin:
-            0 0 24px;
+            0 0 clamp(14px, 2vh, 24px);
 
           display: flex;
           flex-direction: column;
@@ -657,9 +657,9 @@ export const Philosophy: React.FC = () => {
 
           font-size:
             clamp(
-              42px,
-              5vw,
-              68px
+              34px,
+              min(4.6vw, 6.2vh),
+              64px
             );
 
           font-weight: 400;
@@ -685,7 +685,7 @@ export const Philosophy: React.FC = () => {
           max-width: 430px;
 
           margin:
-            0 0 20px;
+            0 0 clamp(12px, 1.8vh, 18px);
 
           font-family:
             var(--font-body);
@@ -705,22 +705,21 @@ export const Philosophy: React.FC = () => {
         }
 
         .philosophy-body {
-          max-width: 440px;
+          max-width: 480px;
 
-          margin:
-            0 0 32px;
+          margin: 0;
 
           font-family:
             var(--font-body);
 
           font-size:
             clamp(
-              14.5px,
-              1.1vw,
-              16.5px
+              13.5px,
+              min(1.05vw, 1.9vh),
+              16px
             );
 
-          line-height: 1.65;
+          line-height: 1.58;
 
           color:
             var(--color-muted-light);

@@ -16,7 +16,7 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({ isOpen, onClose }) =
     name: '',
     organisation: '',
     contact: '',
-    eventType: 'Product Launch',
+    eventType: siteContent.experiences.categories[1]?.title || 'Product Launches',
     city: '',
     brief: '',
   });
@@ -131,7 +131,7 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({ isOpen, onClose }) =
             Enquiry Received
           </h4>
           <p style={{ fontSize: '13px', color: 'var(--color-muted-dark)', lineHeight: 1.6, marginBottom: '24px' }}>
-            Thank you for reaching out to CHANDRA. Our executive production team will review your brief and contact you shortly.
+            Thank you for reaching out to Chandra Group. Our executive production team will review your brief and contact you shortly.
           </p>
           <button onClick={onClose} className="btn-primary-gold" style={{ width: '100%' }}>
             <span>CLOSE</span>

@@ -5,6 +5,7 @@ import { siteContent } from '@/content/siteContent';
 
 const SOCIAL_LABELS: Record<string, string> = {
   INSTAGRAM: 'Instagram',
+  FACEBOOK: 'Facebook',
   LINKEDIN: 'LinkedIn',
   YOUTUBE: 'YouTube',
 };
@@ -38,6 +39,22 @@ function renderSocialIcon(name: string) {
             strokeWidth="1.8"
           />
           <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" />
+        </svg>
+      );
+    case 'FACEBOOK':
+      return (
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden="true"
+          style={{ display: 'block' }}
+        >
+          <path
+            fill="currentColor"
+            d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"
+          />
         </svg>
       );
     case 'LINKEDIN':
@@ -122,7 +139,7 @@ export const Footer: React.FC = () => {
                 href={s.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`CHANDRA on ${label}`}
+                aria-label={`Chandra Group on ${label}`}
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',

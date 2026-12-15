@@ -118,6 +118,7 @@ export const Navigation:
         }}
       >
         <div
+          className="nav-inner"
           style={{
             width: '100%',
 
@@ -132,14 +133,17 @@ export const Navigation:
           <a
             href="#home"
             onClick={closeMenu}
-            aria-label="CHANDRA Home"
+            aria-label="Chandra Group Home"
+            className="brand-link"
             style={{
               display: 'flex',
               flexDirection: 'column',
-              gap: '2px',
+              gap: '3px',
+              minWidth: 0,
             }}
           >
             <span
+              className="brand-wordmark"
               style={{
                 fontFamily:
                   'var(--font-body)',
@@ -152,17 +156,17 @@ export const Navigation:
                   'uppercase',
               }}
             >
-              CHANDR
-              {siteContent.brand.deltaChar}
+              CHANDRA GROUP
             </span>
 
             <span
+              className="brand-tagline"
               style={{
                 fontFamily:
                   'var(--font-body)',
                 fontSize: '8px',
                 fontWeight: 500,
-                letterSpacing: '0.22em',
+                letterSpacing: '0.12em',
                 color:
                   'var(--color-muted-dark)',
                 textTransform:
@@ -180,9 +184,10 @@ export const Navigation:
             style={{
               display: 'none',
               alignItems: 'center',
-              gap: '24px',
+              gap: 'clamp(16px, 2vw, 24px)',
               marginLeft: 'auto',
-              marginRight: '64px',
+              marginRight: 'clamp(20px, 4vw, 64px)',
+              flexShrink: 0,
             }}
           >
             {siteContent.navigation.map(
@@ -225,10 +230,12 @@ export const Navigation:
 
           {/* CTA / MOBILE */}
           <div
+            className="nav-actions"
             style={{
               display: 'flex',
               alignItems: 'center',
               gap: '16px',
+              flexShrink: 0,
             }}
           >
             <button
@@ -385,7 +392,23 @@ export const Navigation:
         )}
 
         <style jsx>{`
+          .brand-link {
+            margin-right: 20px;
+          }
+
+          .brand-tagline {
+            line-height: 1.35;
+          }
+
           @media (min-width: 900px) {
+            .brand-wordmark {
+              white-space: nowrap;
+            }
+
+            .brand-tagline {
+              white-space: nowrap;
+            }
+
             .desktop-nav {
               display: flex !important;
             }
@@ -401,6 +424,10 @@ export const Navigation:
           }
 
           @media (max-width: 899px) {
+            .nav-actions {
+              margin-left: auto;
+            }
+
             .desktop-nav {
               display: none !important;
             }

@@ -11,7 +11,7 @@ export const FinalCTA: React.FC<FinalCTAProps> = ({ onOpenEnquiry }) => {
   return (
     <section
       id="contact"
-      aria-label="CHANDRA Final Experience CTA"
+      aria-label="Chandra Group Final Experience CTA"
       style={{
         position: 'relative',
         minHeight: '90vh',
@@ -117,7 +117,7 @@ export const FinalCTA: React.FC<FinalCTAProps> = ({ onOpenEnquiry }) => {
           <button
             onClick={onOpenEnquiry}
             className="btn-primary-gold"
-            aria-label="Plan an Event with Chandra"
+            aria-label="Plan an Event with Chandra Group"
             style={{ padding: '16px 40px', fontSize: '12px' }}
           >
             <span>{siteContent.cta.primaryButton}</span>
@@ -161,7 +161,8 @@ export const FinalCTA: React.FC<FinalCTAProps> = ({ onOpenEnquiry }) => {
               fontFamily: 'var(--font-body)',
               fontSize: '8px',
               fontWeight: 500,
-              letterSpacing: '0.22em',
+              letterSpacing: '0.14em',
+              lineHeight: 1.5,
               color: 'var(--color-muted-dark)',
               textTransform: 'uppercase',
             }}
